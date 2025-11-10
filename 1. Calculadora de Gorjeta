@@ -1,0 +1,33 @@
+# 1 - Criar uma função que calcule a gorjeta a ser deixada em um restaurante.
+
+def calcular_gorjeta(valor_conta: float, porcentagem_gorjeta: float) -> float:
+    """
+    Calcula o valor da gorjeta baseado no total da conta e na porcentagem desejada.
+
+    Parâmetros:
+    - valor_conta (float): O valor total da conta.
+    - porcentagem_gorjeta (float): A porcentagem da gorjeta (ex: 10 para 10%).
+
+    Retorna:
+    - float: O valor da gorjeta calculada.
+    """
+    # Conversão da porcentagem para decimal e cálculo da gorjeta
+    valor_gorjeta = valor_conta * (porcentagem_gorjeta / 100)
+    # Arredondando o resultado para duas casas decimais, ideal para moeda
+    return round(valor_gorjeta, 2)
+
+# --- Exemplo de Uso do Programa ---
+
+# Valores definidos para demonstração
+conta_exemplo = 85.50
+porcentagem_exemplo = 15.0
+
+gorjeta_calculada = calcular_gorjeta(conta_exemplo, porcentagem_exemplo)
+valor_total_com_gorjeta = round(conta_exemplo + gorjeta_calculada, 2)
+
+print("--- Calculadora de Gorjeta ---")
+print(f"Valor total da conta: R$ {conta_exemplo:.2f}")
+print(f"Porcentagem de gorjeta: {porcentagem_exemplo:.0f}%")
+print("-" * 30)
+print(f"Valor da gorjeta a ser deixada: R$ {gorjeta_calculada:.2f}")
+print(f"Valor total a ser pago: R$ {valor_total_com_gorjeta:.2f}")
