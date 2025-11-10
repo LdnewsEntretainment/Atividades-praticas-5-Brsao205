@@ -1,0 +1,45 @@
+# 2 - Crie uma função que verifique se uma palavra ou frase é um palíndromo.
+
+import re
+
+def verificar_palindromo(frase: str) -> str:
+    """
+    Verifica se uma frase ou palavra é um palíndromo, ignorando espaços e pontuação.
+
+    Parâmetros:
+    - frase (str): A frase ou palavra a ser verificada.
+
+    Retorna:
+    - str: "Sim" se for palíndromo, "Não" caso contrário.
+    """
+    # 1. Converte a frase para minúsculas
+    frase_limpa = frase.lower()
+
+    # 2. Remove todos os caracteres que não são letras ou números (incluindo espaços e pontuação)
+    # Usa a biblioteca 're' para expressões regulares
+    frase_limpa = re.sub(r'[^a-z0-9]', '', frase_limpa)
+
+    # 3. Verifica se a string lida de trás para frente ([::-1]) é igual à original
+    if frase_limpa == frase_limpa[::-1]:
+        return "Sim"
+    else:
+        return "Não"
+
+# --- Exemplo de Uso do Programa ---
+
+print("--- Verificador de Palíndromo ---")
+
+# Exemplo 1: Palíndromo (ignora pontuação e espaços)
+frase1 = "Ame o poema"
+resultado1 = verificar_palindromo(frase1)
+print(f"A frase '{frase1}' é palíndromo? Resultado: {resultado1}") # Deve retornar Sim
+
+# Exemplo 2: Não palíndromo
+frase2 = "Python é legal"
+resultado2 = verificar_palindromo(frase2)
+print(f"A frase '{frase2}' é palíndromo? Resultado: {resultado2}") # Deve retornar Não
+
+# Exemplo 3: Palíndromo clássico com case e espaço
+frase3 = "A SACA DA CASA"
+resultado3 = verificar_palindromo(frase3)
+print(f"A frase '{frase3}' é palíndromo? Resultado: {resultado3}") # Deve retornar Sim
