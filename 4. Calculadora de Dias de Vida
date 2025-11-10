@@ -1,0 +1,44 @@
+# 4 - Crie um programa que calcule a quantos dias um indivíduo está vivo.
+
+from datetime import datetime
+
+def calcular_dias_vivo(data_nascimento_str: str) -> int:
+    """
+    Calcula a diferença em dias entre a data de nascimento e a data atual.
+
+    Parâmetros:
+    - data_nascimento_str (str): A data de nascimento no formato 'DD-MM-AAAA'.
+
+    Retorna:
+    - int: O número total de dias que a pessoa viveu.
+    """
+    try:
+        # 1. Converte a string de entrada para um objeto datetime
+        data_nascimento = datetime.strptime(data_nascimento_str, "%d-%m-%Y")
+
+        # 2. Obtém a data e hora atual
+        data_atual = datetime.now()
+
+        # 3. Calcula a diferença (delta) entre as datas
+        diferenca = data_atual - data_nascimento
+
+        # 4. Retorna o número de dias do delta
+        return diferenca.days
+
+    except ValueError:
+        print("\nErro: Formato de data inválido. Use DD-MM-AAAA (ex: 25-10-1990).")
+        return -1 # Retorna -1 para indicar erro
+
+# --- Interação com o Usuário ---
+
+print("--- Calculadora de Dias de Vida ---")
+
+# Solicita a data de nascimento no formato específico
+data_nascimento_usuario = input("Digite sua data de nascimento (formato DD-MM-AAAA): ")
+
+dias_vividos = calcular_dias_vivo(data_nascimento_usuario)
+
+if dias_vividos >= 0:
+    print("-" * 30)
+    print(f"Desde {data_nascimento_usuario}, você está vivo há {dias_vividos:,} dias!")
+    print("(Contagem precisa até o momento da execução.)")
