@@ -1,0 +1,45 @@
+Este repositório contém as soluções para o quinto conjunto de atividades, com foco na criRequisitos Cumpridos
+
+Todas as atividades demonstram o uso de funções com parâmetros e retornos definidos (def), além de tratamento de texto (regex) e manipulação de objetos de data e hora.ação de Funções Modulares, manipulação de Strings, e o uso do módulo datetime para trabalho com Datas. A modularização é a chave para programas escaláveis.
+Atividades Desenvolvidas
+
+Arquivo
+
+Conceito Principal
+
+Descrição da Solução
+
+1_calculadora_gorjeta.py
+
+Funções e Parâmetros
+
+Implementa uma função que calcula a gorjeta baseada no valor total da conta e na porcentagem fornecida.
+
+2_verificador_palindromo.py
+
+Manipulação de Strings e RegEx
+
+Utiliza a biblioteca re para limpar a string (ignorando espaços e pontuação) e verifica se a frase lida de trás para frente é a mesma que a original.
+
+3_calculadora_preco_desconto.py
+
+Funções Múltiplas e Interação
+
+Usa duas funções (calcular_desconto e calcular_preco_final) para determinar o preço após o desconto, interagindo com o usuário e formatando o resultado monetário.
+
+4_calculadora_dias_vida.py
+
+Módulo datetime e Estrutura de Data
+
+Calcula a diferença entre a data de nascimento fornecida pelo usuário e a data atual, retornando o resultado em número total de dias vividos.
+
+🛠️ Como Executar os Códigos
+
+Para rodar qualquer um dos arquivos, é necessário executá-los no terminal, pois todos requerem que o usuário digite informações (input).
+
+Navegue até a pasta do projeto no seu terminal.
+
+Execute o arquivo desejado:
+
+# Exemplo de execução
+python 4_calculadora_dias_vida.py
