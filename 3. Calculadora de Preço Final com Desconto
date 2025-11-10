@@ -1,0 +1,42 @@
+# 3 - Crie um programa que calcule o preço final de um produto após aplicar um desconto percentual.
+
+def calcular_desconto(preco_original: float, porcentagem_desconto: float) -> float:
+    """Calcula o valor do desconto a ser aplicado."""
+    valor_desconto = preco_original * (porcentagem_desconto / 100)
+    return valor_desconto
+
+def calcular_preco_final(preco_original: float, valor_desconto: float) -> float:
+    """Determina o novo preço após o desconto."""
+    preco_final = preco_original - valor_desconto
+    return preco_final
+
+# --- Interação com o Usuário e Formatação ---
+
+print("--- Calculadora de Desconto de Produto ---")
+
+try:
+    # 1. Pede os valores necessários
+    preco_original = float(input("Digite o preço original do produto (R$): "))
+    porcentagem_desconto = float(input("Digite a porcentagem de desconto (ex: 15): "))
+
+    if preco_original < 0 or porcentagem_desconto < 0 or porcentagem_desconto > 100:
+        print("Erro: Valores de preço e/ou porcentagem inválidos.")
+    else:
+        # 2. Cálculo
+        valor_desconto = calcular_desconto(preco_original, porcentagem_desconto)
+        preco_final = calcular_preco_final(preco_original, valor_desconto)
+
+        # 3. Formatação: Arredonda para 2 casas decimais
+        valor_desconto_formatado = round(valor_desconto, 2)
+        preco_final_formatado = round(preco_final, 2)
+
+        # 4. Mostra o resultado formatado
+        print("\n--- Detalhes do Desconto ---")
+        print(f"Preço Original: R$ {preco_original:.2f}")
+        print(f"Desconto Aplicado: {porcentagem_desconto:.2f}%")
+        print(f"Valor do Desconto: R$ {valor_desconto_formatado:.2f}")
+        print("-" * 30)
+        print(f"Preço Final a Pagar: R$ {preco_final_formatado:.2f}")
+
+except ValueError:
+    print("Erro: Certifique-se de digitar números válidos.")
